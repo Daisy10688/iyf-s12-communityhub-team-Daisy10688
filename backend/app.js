@@ -1,23 +1,26 @@
+
 const express = require("express");
 const cors = require("cors");
 
+const commentRoutes = require("./routes/commentRoutes");
+
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL })); // lets the React app call this API
-app.use(express.json());                            // lets us read JSON request bodies
+app.use(cors({ origin: process.env.CLIENT_URL }));
+app.use(express.json());
+
+app.use("/api", commentRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({ success: true, message: "MamaCare API is running" });
 });
-
-// Posts routes will be added here in a later step.
 
 // If no route matched
 app.use((req, res) => {
   res.status(404).json({ success: false, message: "Route not found" });
 });
 
-// Catches errors passed with next(error)
+// Error handler
 app.use((error, req, res, next) => {
   console.error(error);
   res.status(500).json({ success: false, message: "Server error" });
