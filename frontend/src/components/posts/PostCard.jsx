@@ -44,7 +44,7 @@ export default function PostCard({ post, currentUser, onDelete, onEdit }) {
           </div>
         </div>
       </div>
-      <p>{post.content}</p>
+      <p style={{ overflowWrap: "anywhere" }}>{post.content}</p>
       {post.author === currentUser && (
         <div style={{ display: "flex", gap: 8 }}>
           <button onClick={() => { const t = prompt("Edit your post", post.content); if (t && t.trim()) onEdit(post.id, t.trim()); }}>Edit</button>
