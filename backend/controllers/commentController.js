@@ -3,11 +3,24 @@ const mongoose = require("mongoose");
 const Comment = require("../models/Comment");
 const Post = require("../models/Post");
 
+// Validate comment content
+const validateContent = (content) => {
+  if (typeof content !== "string" || !content.trim()) {
+    return "Comment content is required";
+  }
+
+  if (content.trim().length > 1000) {
+    return "Comment must be 1000 characters or fewer";
+  }
+
+  return null;
+};
+
 // CREATE COMMENT
 exports.createComment = async (req, res, next) => {
   try {
     const { postId } = req.params;
-    const { content } = req.body;
+    const { content } = req.body || {};
 
     if (!mongoose.Types.ObjectId.isValid(postId)) {
       return res.status(400).json({
@@ -16,10 +29,12 @@ exports.createComment = async (req, res, next) => {
       });
     }
 
-    if (!content || !content.trim()) {
+    const validationError = validateContent(content);
+
+    if (validationError) {
       return res.status(400).json({
         success: false,
-        message: "Comment content is required",
+        message: validationError,
       });
     }
 
@@ -87,7 +102,7 @@ exports.getComments = async (req, res, next) => {
 exports.updateComment = async (req, res, next) => {
   try {
     const { commentId } = req.params;
-    const { content } = req.body;
+    const { content } = req.body || {};
 
     if (!mongoose.Types.ObjectId.isValid(commentId)) {
       return res.status(400).json({
@@ -96,10 +111,12 @@ exports.updateComment = async (req, res, next) => {
       });
     }
 
-    if (!content || !content.trim()) {
+    const validationError = validateContent(content);
+
+    if (validationError) {
       return res.status(400).json({
         success: false,
-        message: "Comment content is required",
+        message: validationError,
       });
     }
 
