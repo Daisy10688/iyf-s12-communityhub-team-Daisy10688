@@ -6,8 +6,15 @@ const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
+
 // Middleware
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// CLIENT_URL can hold several addresses separated by commas
+const allowedOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((address) => address.trim())
+  .filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Health check
