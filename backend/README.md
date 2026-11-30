@@ -59,6 +59,24 @@ Error: `{ "success": false, "message": "..." }`
 
 Protected requests send the token as `Authorization: Bearer YOUR_TOKEN`.
 
+### Comments API
+
+| Method | Endpoint | Description | Auth | Status |
+|---|---|---|---|---|
+| GET | `/api/posts/:postId/comments` | Retrieve comments for a post | No | Done |
+| POST | `/api/posts/:postId/comments` | Create a comment on a post | Yes | Pending auth integration |
+| PATCH | `/api/comments/:commentId` | Update your own comment | Yes | Pending auth integration |
+| DELETE | `/api/comments/:commentId` | Delete your own comment | Yes | Pending auth integration |
+
+**Comment fields:**
+- `content`: Required comment text (maximum 1000 characters).
+- `post`: Reference to the post being commented on.
+- `author`: Reference to the user who created the comment.
+
+The API uses MongoDB timestamps (`createdAt` and `updatedAt`).
+
+## Progress
+
 ## Progress
 
 - [x] Express backend foundation (#29)
@@ -66,3 +84,8 @@ Protected requests send the token as `Authorization: Bearer YOUR_TOKEN`.
 - [ ] Setup documentation (#31)
 - [ ] Post model
 - [ ] Posts endpoints
+- [x] Comment model
+- [x] Comments controller
+- [x] Comments routes
+- [x] Comment validation and error handling
+- [ ] Authentication middleware integration
