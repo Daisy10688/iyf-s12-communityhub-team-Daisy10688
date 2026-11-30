@@ -3,20 +3,32 @@ const express = require("express");
 const cors = require("cors");
 
 const commentRoutes = require("./routes/commentRoutes");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// CORS: Support multiple comma-separated frontend addresses
+const allowedOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((address) => address.trim())
+  .filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
-app.use("/api", commentRoutes);
-
+// Health check
 app.get("/api/health", (req, res) => {
   res.json({
     success: true,
     message: "MamaCare API is running",
   });
 });
+
+// Authentication routes
+app.use("/api/auth", authRoutes);
+
+// Comments API routes
+app.use("/api", commentRoutes);
 
 // If no route matched
 app.use((req, res) => {
@@ -30,7 +42,6 @@ app.use((req, res) => {
 app.use((error, req, res, next) => {
   console.error(error);
 
-  // Mongoose validation errors
   if (error.name === "ValidationError") {
     return res.status(400).json({
       success: false,
@@ -38,7 +49,6 @@ app.use((error, req, res, next) => {
     });
   }
 
-  // Invalid MongoDB IDs
   if (error.name === "CastError") {
     return res.status(400).json({
       success: false,
@@ -46,8 +56,11 @@ app.use((error, req, res, next) => {
     });
   }
 
-  // Invalid JSON request body
-  if (error instanceof SyntaxError && error.status === 400 && "body" in error) {
+  if (
+    error instanceof SyntaxError &&
+    error.status === 400 &&
+    "body" in error
+  ) {
     return res.status(400).json({
       success: false,
       message: "Invalid JSON request body",

@@ -14,7 +14,8 @@ Node.js, Express, MongoDB Atlas (Mongoose), JWT, dotenv, CORS.
    - `PORT`: server port (default 5000)
    - `MONGODB_URI`: your MongoDB Atlas connection string
    - `JWT_SECRET`: a long random string, shared privately with the team
-   - `CLIENT_URL`: frontend address (default `http://localhost:5173`)
+   - `CLIENT_URL`: frontend address(es), separated by commas if more than one
+     (default `http://localhost:5173,http://127.0.0.1:5173`)
 4. `npm run dev`
 5. Open `http://localhost:5000/api/health`. You should see:
 
