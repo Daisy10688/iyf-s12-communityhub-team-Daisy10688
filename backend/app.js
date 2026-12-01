@@ -4,6 +4,7 @@ const cors = require("cors");
 
 const commentRoutes = require("./routes/commentRoutes");
 const authRoutes = require("./routes/authRoutes");
+const postRoutes = require("./routes/postRoutes");
 
 const app = express();
 
@@ -26,6 +27,9 @@ app.get("/api/health", (req, res) => {
 
 // Authentication routes
 app.use("/api/auth", authRoutes);
+
+// Posts API routes
+app.use("/api/posts", postRoutes);
 
 // Comments API routes
 app.use("/api", commentRoutes);
