@@ -17,10 +17,10 @@ export default function FeedPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const addPost = async (content) => {
+  const addPost = async (content, topic) => {
     try {
-      const newPost = await createPost(content);
-      setPosts([{ ...newPost, author: user?.name || "You" }, ...posts]);
+      const newPost = await createPost(content, topic);
+      setPosts([{ ...newPost, topic, author: user?.name || "You" }, ...posts]);
       setError("");
     } catch {
       setError("Could not post, try again.");
