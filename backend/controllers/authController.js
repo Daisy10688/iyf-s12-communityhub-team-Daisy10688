@@ -119,8 +119,31 @@ const loginUser = async (req, res, next) => {
     next(error);
   }
 };
+const getMe = async (req, res, next) => {
+  try {
+    const user = await User.findById(req.user.id).select("-password");
 
+    if (!user) {
+      return res.status(404).json({
+        success: false,
+        message: "User not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      user: {
+        _id: user._id,
+        name: user.name,
+        email: user.email,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 module.exports = {
   registerUser,
   loginUser,
+  getMe,
 };
