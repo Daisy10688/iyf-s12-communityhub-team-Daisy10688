@@ -43,11 +43,15 @@ async function main() {
 
   const health = await call("GET", PATHS.health);
   report("GET health returns 200", health.status === 200, `status ${health.status}`);
-  if (health.status === 0) {
-    console.log("\nCannot reach the server. Is it running, and is the address right?");
+      if (health.status !== 200) {
+    console.log(
+      health.status === 0
+        ? "\nCannot reach the server. Is it running, and is the address right?"
+        : `\nHealth check returned ${health.status}, so the server is not healthy. Stopping.`
+    );
+    console.log(`\n${passed} passed, ${failed} failed`);
     process.exit(1);
   }
-
   const posts = await call("GET", PATHS.posts);
   report(
     "GET posts returns 200 and a list",
