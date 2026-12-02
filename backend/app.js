@@ -32,6 +32,8 @@ app.use("/api/auth", authRoutes);
 
 // Posts API routes
 app.use("/api/posts", postRoutes);
+// Profile routes
+app.use("/api/users", profileRoutes);
 
 // Comments API routes
 app.use("/api", commentRoutes);

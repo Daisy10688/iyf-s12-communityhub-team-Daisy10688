@@ -1,4 +1,3 @@
-
 const mongoose = require("mongoose");
 const bcrypt = require("bcryptjs");
 
@@ -24,21 +23,16 @@ const userSchema = new mongoose.Schema(
       required: [true, "Password is required"],
       minlength: [8, "Password must be at least 8 characters"],
     },
-    
+
     motherhoodStatus: {
       type: String,
-      enum: {
-        values: ["", "Pregnant", "New Mother", "Parent"],
-        message: "Motherhood status must be one of: Pregnant, New Mother, Parent",
-      },
-      default: "",
-    },
-
-    bio: {
-      type: String,
-      trim: true,
-      maxlength: [200, "Bio must be 200 characters or fewer"],
-      default: "",
+      enum: [
+        "pregnant",
+        "new mother",
+        "experienced mother",
+        "mother of older kids community",
+        "angel mother",
+      ],
     },
   },
   {

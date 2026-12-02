@@ -1,66 +1,39 @@
-const User = require("../models/User");
+const User = require('../models/User');
+const STATUSES = ['pregnant', 'new mother', 'experienced mother', 'mother of older kids community', 'angel mother'];
+exports.getMe = async (req, res) => {
 
-// Only these fields are ever sent to the client (never the password)
-const formatProfile = (user) => ({
-  _id: user._id,
-  name: user.name,
-  email: user.email,
-  motherhoodStatus: user.motherhoodStatus || "",
-  bio: user.bio || "",
-  createdAt: user.createdAt,
-});
-
-// GET /api/profile - the logged-in user's profile
-const getProfile = async (req, res, next) => {
+    try{
+        const user = await User.findById(req.user.id).select('name email motherhoodStatus');
+        if (!user) return res.status(404).json({ message: 'User not found'});
+        res.json({ name: user.name, email: user.email, motherhoodStatus: user.motherhoodStatus});
+        } catch (err) {
+    res.status(500).json({ message: 'Server error' });
+ }
+};
+exports.updateMe = async (req, res) => {
   try {
-    // protect has already loaded the user from the token
-    res.status(200).json({ success: true, data: formatProfile(req.user) });
-  } catch (error) {
-    next(error);
+    const { name, email, motherhoodStatus } = req.body;
+    const updates = {};
+
+    if (name !== undefined) {
+      if (!name.trim()) return res.status(400).json({ message: 'Name cannot be empty' });
+      updates.name = name.trim();
+    }
+    if (email !== undefined) {
+      if (!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({ message: 'Invalid email' });
+      const taken = await User.findOne({ email: email.toLowerCase(), _id: { $ne: req.user.id } });
+      if (taken) return res.status(409).json({ message: 'Email already in use' });
+      updates.email = email.toLowerCase();
+    }
+    if (motherhoodStatus !== undefined) {
+      if (!STATUSES.includes(motherhoodStatus))
+        return res.status(400).json({ message: 'Invalid motherhood status' });
+      updates.motherhoodStatus = motherhoodStatus;
+    }
+
+    const user = await User.findByIdAndUpdate(req.user.id, updates, { new: true, runValidators: true });
+    res.json({ name: user.name, email: user.email, motherhoodStatus: user.motherhoodStatus });
+  } catch (err) {
+    res.status(500).json({ message: 'Server error' });
   }
 };
-
-// PUT /api/profile - update your own name, motherhood status and bio
-const updateProfile = async (req, res, next) => {
-  try {
-    const { name, motherhoodStatus, bio } = req.body || {};
-
-    // The user must send at least one thing to change
-    if (name === undefined && motherhoodStatus === undefined && bio === undefined) {
-      return res.status(400).json({
-        success: false,
-        message: "Provide name, motherhoodStatus or bio to update",
-      });
-    }
-
-    // Anything sent must be text
-    const sentValues = [name, motherhoodStatus, bio].filter((value) => value !== undefined);
-    if (sentValues.some((value) => typeof value !== "string")) {
-      return res.status(400).json({
-        success: false,
-        message: "Profile fields must be provided as text",
-      });
-    }
-
-    const user = await User.findById(req.user._id);
-
-    // Email and password are never changed here, so we only copy these three
-    if (name !== undefined) user.name = name;
-    if (motherhoodStatus !== undefined) user.motherhoodStatus = motherhoodStatus;
-    if (bio !== undefined) user.bio = bio;
-
-    await user.save(); // runs the model's rules (required, lengths, allowed status)
-
-    res.status(200).json({ success: true, data: formatProfile(user) });
-  } catch (error) {
-    if (error.name === "ValidationError") {
-      const message = Object.values(error.errors)
-        .map((problem) => problem.message)
-        .join(", ");
-      return res.status(400).json({ success: false, message });
-    }
-    next(error);
-  }
-};
-
-module.exports = { getProfile, updateProfile };
