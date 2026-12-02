@@ -2,7 +2,7 @@ import { mockPosts } from "./mockPosts";
 
 // Mock data is used unless VITE_USE_MOCK=false is set in frontend/.env
 const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
-const BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:5000";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function toPost(p) {
   return {
@@ -15,8 +15,8 @@ function toPost(p) {
 }
 
 async function request(path, options = {}) {
-  const token = localStorage.getItem("mamacare_token");
-  const res = await fetch(`${BASE_URL}/api/posts${path}`, {
+  const token = localStorage.getItem("mamcare_token");
+  const res = await fetch(`${BASE_URL}/posts${path}`, {
     ...options,
     headers: {
       "Content-Type": "application/json",
