@@ -36,15 +36,29 @@ Never commit `.env`. It holds private credentials and is ignored by Git.
 
 ```
 backend/
-├── app.js            Express app: middleware, routes, error handlers
-├── server.js         Entry point: loads .env and starts the server
+├── app.js               Express app: middleware, routes, error handlers
+├── server.js            Entry point: loads .env and starts the server
+├── package.json         Dependencies and scripts
+├── package-lock.json    Exact dependency versions
+├── .env.example         Template of required environment variables
+├── .gitignore           Files Git ignores (.env, node_modules)
+├── README.md            This guide
 ├── config/
-│   └── db.js         MongoDB Atlas connection
-├── models/           User.js, Post.js, Comment.js
-├── controllers/      authController.js, postController.js, commentController.js
-├── routes/           authRoutes.js, postRoutes.js, commentRoutes.js
-├── middleware/       AuthMiddleware.js (protect: checks the login token)
-└── .env.example      Template of required environment variables
+│   └── db.js            MongoDB Atlas connection
+├── models/              Data shapes
+│   ├── User.js
+│   ├── Post.js
+│   └── Comment.js
+├── controllers/         The logic behind each route
+│   ├── authController.js
+│   ├── postController.js
+│   └── commentController.js
+├── routes/              URLs mapped to controllers
+│   ├── authRoutes.js
+│   ├── postRoutes.js
+│   └── commentRoutes.js
+└── middleware/
+    └── AuthMiddleware.js   protect: checks the login token
 ```
 
 ## API Response Format
