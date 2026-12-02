@@ -17,4 +17,7 @@ router.post("/", protect, createPost);
 // Only the author can edit; protect checks the login first
 router.put("/:id", protect, updatePost);
 
+// Only the author can delete; protect checks the login first
+router.delete("/:id", protect, deletePost);
+
 module.exports = router;
