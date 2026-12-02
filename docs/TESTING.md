@@ -85,6 +85,15 @@ Date: (add date). Tester: Denis. Environment: local. The API was a throwaway moc
 | Register with the same email | Pass (mock server) | Error shown |
 | Log in with a wrong password | Pass (mock server) | Error shown |
 | Log in with correct details | Pass (mock server) | |
+| Refresh while logged in | Pass | Still logged in |
+| Profile page | Loads | Check whether it is the real page or a placeholder |
+| Log out | Pass | |
+| Open /feed while logged out | Pass | Redirected to login |
+| Open /hello | Pass | "Page not found" shown |
+| Create a post | Pass (mock data) | Not saved to an API yet |
+| Add a comment | Pass (mock data) | Not saved to an API yet |
+
+Still blocked: real auth endpoints, posts API, comments API, saving data, deployment.
 | Log out | Pass | |
 | Create a post | Pass (mock data) | Not saved to an API yet |
 | Add a comment | Pass (mock data) | Not saved to an API yet |
