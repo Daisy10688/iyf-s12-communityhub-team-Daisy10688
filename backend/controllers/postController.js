@@ -13,4 +13,39 @@ const getAllPosts = async (req, res, next) => {
   }
 };
 
-module.exports = { getAllPosts };
+// POST /api/posts - create a post (login required)
+const createPost = async (req, res, next) => {
+  try {
+    const { content, topic } = req.body || {};
+
+    // Both values must be text, otherwise Mongoose would try to convert them
+    if (typeof content !== "string" || typeof topic !== "string") {
+      return res.status(400).json({
+        success: false,
+        message: "Content and topic must be provided as text",
+      });
+    }
+
+    // The author comes from the login token (set by protect), not from the body
+    const post = await Post.create({
+      content,
+      topic,
+      author: req.user._id,
+    });
+
+    await post.populate("author", "name");
+
+    res.status(201).json({ success: true, data: post });
+  } catch (error) {
+    // Rules from the Post model (empty content, too long, wrong topic)
+    if (error.name === "ValidationError") {
+      const message = Object.values(error.errors)
+        .map((problem) => problem.message)
+        .join(", ");
+      return res.status(400).json({ success: false, message });
+    }
+    next(error);
+  }
+};
+
+module.exports = { getAllPosts, createPost };
