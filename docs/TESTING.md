@@ -6,7 +6,7 @@ Owner: Denis (application shell and integration).
 
 | Environment | Frontend URL | API URL | Date tested | Tester |
 |---|---|---|---|---|
-| Local | http://localhost:5173 | http://localhost:(port) | | Denis |
+| Local | http://localhost:5173 | http://localhost:5000 | 2026-12-02 | Denis |
 | Deployed | (add link) | (add link) | | |
 
 ## 2. Results so far
@@ -14,8 +14,10 @@ Owner: Denis (application shell and integration).
 | Date | Environment | Check | Result | Notes |
 |---|---|---|---|---|
 | (add date) | Local | Community Feed renders inside the app shell | Pass | Feed uses mock data (postsApi.js) until the posts API is connected |
-| (add date) | Local | Logged-out visit to /feed redirects to /login | Pass | Uses the placeholder AuthContext |
+| (add date) | Local | Logged-out visit to /feed redirects to /login | Pass | |
 | (add date) | Local | Mobile menu opens and closes | Pass | |
+| 2026-12-02 | Local | Auth against the real backend (register, login, duplicate email, wrong password) | Pass | See test run 2 |
+| 2026-12-02 | Local | Posts API | Fail | 404, routes not mounted (bug 2) |
 
 ## 3. End-to-end checklist
 
@@ -23,33 +25,37 @@ Use a fresh browser session (private window) for each full run. Mark each step P
 
 | # | Step | Expected result | Local | Deployed | Notes / bug # |
 |---|---|---|---|---|---|
-| 1 | Open the app while logged out | Redirected to Login. Navbar shows Log in and Create account | | | |
-| 2 | Register with a new email | Account created, success message or redirect | | | |
-| 3 | Register with the same email again | Clear error, no crash | | | |
-| 4 | Register with empty or invalid fields | Validation messages, nothing submitted | | | |
-| 5 | Log in with wrong password | Clear error, stays on Login | | | |
-| 6 | Log in with correct details | Redirected to Feed. Navbar shows Community, My profile, Log out | | | |
-| 7 | Refresh the page while logged in | Still logged in | | | |
-| 8 | Open My profile | Own details shown | | | |
-| 9 | Edit profile and save | Changes saved and still there after refresh | | | |
-| 10 | Create a post on the Feed | Post appears in the feed and is still there after refresh (needs the real API) | | | |
-| 11 | Create an empty post | Blocked with a message | | | |
-| 12 | Add a comment to a post | Comment appears under the post | | | |
-| 13 | Read the comments on a post | All comments shown in order | | | |
-| 14 | Log out | Returned to Login. Navbar shows Log in and Create account | | | |
-| 15 | After logout, open /feed and /profile directly | Redirected to Login | | | |
-| 16 | Open a nonsense URL such as /hello | "Page not found" message | | | |
+| 1 | Open the app while logged out | Redirected to Login. Navbar shows Log in and Create account | Pass | | |
+| 2 | Register with a new email | Account created, success message or redirect | Pass | | Real API |
+| 3 | Register with the same email again | Clear error, no crash | Pass | | Real API, 409 |
+| 4 | Register with empty or invalid fields | Validation messages, nothing submitted | | | Not tested yet |
+| 5 | Log in with wrong password | Clear error, stays on Login | Pass | | Real API, 401 |
+| 6 | Log in with correct details | Redirected to Feed. Navbar shows Community, My profile, Log out | Pass | | Real API |
+| 7 | Refresh the page while logged in | Still logged in | Pass | | |
+| 8 | Open My profile | Own details shown | | | Check whether it is the real page or a placeholder (bug 4) |
+| 9 | Edit profile and save | Changes saved and still there after refresh | Blocked | | Bug 4 |
+| 10 | Create a post on the Feed | Post appears in the feed and is still there after refresh (needs the real API) | Blocked | | Bug 2 |
+| 11 | Create an empty post | Blocked with a message | | | Not tested yet |
+| 12 | Add a comment to a post | Comment appears under the post | Blocked | | Bug 3 |
+| 13 | Read the comments on a post | All comments shown in order | Blocked | | Bug 3 |
+| 14 | Log out | Returned to Login. Navbar shows Log in and Create account | Pass | | |
+| 15 | After logout, open /feed and /profile directly | Redirected to Login | Pass | | |
+| 16 | Open a nonsense URL such as /hello | "Page not found" message | Pass | | |
 
 ## 4. API checks
 
 | # | Request | Expected | Local | Deployed |
 |---|---|---|---|---|
-| 1 | GET /api/health | 200 and a short OK message | | |
-| 2 | GET /api/posts | 200 and a list of posts | | |
-| 3 | POST /api/posts without logging in | Rejected (401) | | |
-| 4 | POST /api/posts while logged in | 201 and the new post | | |
+| 1 | GET /api/health | 200 and a short OK message | Pass (200) | |
+| 2 | GET /api/posts | 200 and a list of posts | Fail (404, bug 2) | |
+| 3 | POST /api/posts without logging in | Rejected (401) | Fail (404, bug 2) | |
+| 4 | POST /api/posts while logged in | 201 and the new post | Fail (404, bug 2) | |
+| 5 | POST /api/auth/register with a new email | 201, user and token returned | Pass (201) | |
+| 6 | POST /api/auth/register with the same email | 409 | Pass (409) | |
+| 7 | POST /api/auth/login with a wrong password | 401 | Pass (401) | |
+| 8 | POST /api/auth/login with correct details | 200, user and token returned | Pass (200) | |
 
-Add the register, login, profile and comment endpoints here once the backend is merged and the team has agreed the paths.
+Add the profile and comment endpoints here once the backend is merged and the team has agreed the paths.
 
 ## 5. Device checks
 
@@ -65,6 +71,10 @@ Add the register, login, profile and comment endpoints here once the backend is 
 | Bug # | Date | What failed (steps to repeat) | Expected vs actual | Owner | Status | Retested |
 |---|---|---|---|---|---|---|
 | 1 | | App.jsx replaced by exercises after PR #6 and PR #8, so routes disappeared | Expected the app shell and routes. Got only the exercises | Daisy | Fix in review | No |
+| 2 | 2026-12-02 | GET/POST /api/posts return 404 (routes not mounted in app.js) | Expected 200, 401 and 201. Got 404 | Shanizz | Open | No |
+| 3 | 2026-12-02 | POST /api/posts/:postId/comments fails (protect middleware not applied, req.user undefined). Comments UI still uses an in-memory mock | Expected 201 with a token, 401 without. Got 500 | Chris / Caroline | Open | No |
+| 4 | 2026-12-02 | No GET/PATCH /api/users/me and no motherhoodStatus field on User. Profile page is a placeholder | Expected own profile shown and editable | Syanda | Open | No |
+| 5 | 2026-12-02 | Auth response uses _id, spec says id. Auth returns { success, user, token } but comments return { success, data } | Agree one response shape | Daisy | Open | No |
 
 Status values: Open, Fixed, Won't fix. After the owner fixes a bug, retest it and set Retested to Yes with the date.
 
@@ -77,7 +87,7 @@ Status values: Open, Fixed, Won't fix. After the owner fixes a bug, retest it an
 
 ## 8. Test run 1: frontend against a mock API
 
-Date: (add date). Tester: Denis. Environment: local. The API was a throwaway mock server (auth endpoints only), because the real backend is not merged yet. Posts and comments use the frontend's mock data.
+Date: (add date). Tester: Denis. Environment: local. The API was a throwaway mock server (auth endpoints only), because the real backend was not merged yet. Posts and comments use the frontend's mock data.
 
 | Step | Result | Notes |
 |---|---|---|
@@ -93,13 +103,26 @@ Date: (add date). Tester: Denis. Environment: local. The API was a throwaway moc
 | Create a post | Pass (mock data) | Not saved to an API yet |
 | Add a comment | Pass (mock data) | Not saved to an API yet |
 
-Still blocked: real auth endpoints, posts API, comments API, saving data, deployment.
-| Log out | Pass | |
-| Create a post | Pass (mock data) | Not saved to an API yet |
-| Add a comment | Pass (mock data) | Not saved to an API yet |
-| Refresh while logged in | Not tested | |
-| Profile page | Not tested | |
-| Open /feed while logged out | Not tested | |
-| Open /hello | Not tested | |
+Still blocked: posts API, comments API, saving data, deployment.
 
-Still blocked: real auth endpoints, posts API, comments API, deployment.
+## 9. Test run 2: real backend (auth only)
+
+Date: 2026-12-02. Tester: Denis. Environment: local (frontend http://localhost:5173, API http://localhost:5000, MongoDB Atlas).
+
+| Step | Result | Notes |
+|---|---|---|
+| Open /feed while logged out | Pass | Redirected to Login |
+| Register with a new email | Pass | 201, token returned |
+| Register with the same email | Pass | 409, error shown |
+| Log in with a wrong password | Pass | 401, error shown |
+| Log in with correct details | Pass | 200, redirected to Feed |
+| Refresh while logged in | Pass | Still logged in |
+| Log out | Pass | Returned to Login |
+| Open /hello | Pass | "Page not found" |
+| Profile page | Blocked | No profile API (bug 4) |
+| Create a post | Blocked | Posts API returns 404 (bug 2) |
+| Add a comment | Blocked | No auth on route, UI still mock (bug 3) |
+
+Smoke test (node smoke-test.js): 5 passed, 3 failed. All 3 failures are the posts endpoints (404).
+
+Still blocked: posts API, comments with auth, profile API, deployment.
