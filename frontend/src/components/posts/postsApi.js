@@ -1,48 +1,69 @@
 import { mockPosts } from "./mockPosts";
 
-// Set to false when Shanizz's API is running
-const USE_MOCK = true;
-const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+// Mock data is used unless VITE_USE_MOCK=false is set in frontend/.env
+const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+
+function toPost(p) {
+  return {
+    id: p._id,
+    author: p.author?.name || "Unknown",
+    topic: p.topic,
+    content: p.content,
+    createdAt: p.createdAt,
+  };
+}
 
 async function request(path, options = {}) {
-  const res = await fetch(`${BASE_URL}${path}`, {
-    headers: { "Content-Type": "application/json" },
+  const token = localStorage.getItem("mamcare_token");
+  const res = await fetch(`${BASE_URL}/posts${path}`, {
     ...options,
+    headers: {
+      "Content-Type": "application/json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+    },
   });
-  if (!res.ok) throw new Error("Request failed");
-  return res.json();
+  const body = await res.json();
+  if (!res.ok || !body.success) {
+    throw new Error(body.message || "Request failed");
+  }
+  return body;
 }
 
 export async function getPosts() {
   if (USE_MOCK) return mockPosts;
-  return request("/api/posts");
+  const body = await request("");
+  return body.data.map(toPost);
 }
 
-export async function createPost(content) {
+export async function createPost(content, topic) {
   if (USE_MOCK) {
     return {
       id: Date.now(),
       author: "You",
+      topic,
       content,
       createdAt: new Date().toISOString(),
     };
   }
-  return request("/api/posts", {
+  const body = await request("", {
     method: "POST",
-    body: JSON.stringify({ content }),
+    body: JSON.stringify({ content, topic }),
   });
+  return toPost(body.data);
 }
 
 export async function updatePost(id, content) {
   if (USE_MOCK) return { id, content };
-  return request(`/api/posts/${id}`, {
+  const body = await request(`/${id}`, {
     method: "PUT",
     body: JSON.stringify({ content }),
   });
+  return toPost(body.data);
 }
 
 export async function deletePost(id) {
   if (USE_MOCK) return id;
-  await request(`/api/posts/${id}`, { method: "DELETE" });
+  await request(`/${id}`, { method: "DELETE" });
   return id;
 }
