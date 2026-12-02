@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const { protect } = require('../middleware/authentication'); // match Daisy's real file/export name
+const { protect } = require('../middleware/AuthMiddleware');
 const { getMe, updateMe } = require('../controllers/profileController');
 
 router.get('/me', protect, getMe);

@@ -5,6 +5,7 @@ const cors = require("cors");
 const commentRoutes = require("./routes/commentRoutes");
 const authRoutes = require("./routes/authRoutes");
 const postRoutes = require("./routes/postRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 
@@ -30,6 +31,8 @@ app.use("/api/auth", authRoutes);
 
 // Posts API routes
 app.use("/api/posts", postRoutes);
+// Profile routes
+app.use("/api/users", profileRoutes);
 
 // Comments API routes
 app.use("/api", commentRoutes);
