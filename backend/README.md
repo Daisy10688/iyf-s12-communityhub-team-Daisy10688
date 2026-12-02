@@ -36,28 +36,110 @@ Never commit `.env`. It holds private credentials and is ignored by Git.
 
 ```
 backend/
-├── app.js          Express app: middleware, routes, error handlers
-├── server.js       Entry point: loads .env and starts the server
-├── config/db.js    MongoDB Atlas connection
-└── .env.example    Template of required environment variables
+├── app.js            Express app: middleware, routes, error handlers
+├── server.js         Entry point: loads .env and starts the server
+├── config/
+│   └── db.js         MongoDB Atlas connection
+├── models/           User.js, Post.js, Comment.js
+├── controllers/      authController.js, postController.js, commentController.js
+├── routes/           authRoutes.js, postRoutes.js, commentRoutes.js
+├── middleware/       AuthMiddleware.js (protect: checks the login token)
+└── .env.example      Template of required environment variables
 ```
-
-More folders (`models/`, `controllers/`, `routes/`, `middleware/`) are added as features are built.
 
 ## API Response Format
 
-Success: `{ "success": true, "data": ... }`
-Error: `{ "success": false, "message": "..." }`
+- Posts and comments: success is `{ "success": true, "data": ... }`.
+- Authentication: success returns `user` and `token` next to `success`.
+- Errors always use `{ "success": false, "message": "..." }`.
+
+## Authentication
+
+Protected requests send the login token in this header:
+
+```
+Authorization: Bearer YOUR_TOKEN
+```
+
+Get a token by registering or logging in. Tokens last 7 days.
+
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| POST | `/api/auth/register` | Create an account, returns `user` and `token` | No |
+| POST | `/api/auth/login` | Log in, returns `user` and `token` | No |
+| GET | `/api/auth/me` | Get the logged-in user | Yes |
 
 ## Endpoints
 
-| Method | Endpoint | Description | Auth | Status |
-|---|---|---|---|---|
-| GET | `/api/health` | Check the API is running | No | Done |
-| GET | `/api/posts` | List posts, newest first | No | Planned |
-| POST | `/api/posts` | Create a post | Yes | Planned |
+| Method | Endpoint | Description | Auth |
+|---|---|---|---|
+| GET | `/api/health` | Check the API is running | No |
+| GET | `/api/posts` | List posts, newest first | No |
+| POST | `/api/posts` | Create a post | Yes |
+| PUT | `/api/posts/:id` | Edit your own post | Yes |
+| DELETE | `/api/posts/:id` | Delete your own post | Yes |
 
-Protected requests send the token as `Authorization: Bearer YOUR_TOKEN`.
+### Posts API
+
+**Post fields**
+
+| Field | Details |
+|---|---|
+| `content` | Required text, trimmed, maximum 1000 characters |
+| `topic` | Required, exactly one of `Pregnancy`, `New Mothers`, `Parenting` |
+| `author` | Set by the server from the login token. A client cannot choose it. Returned as `{ "_id", "name" }` |
+| `createdAt` | Set when the post is created |
+| `updatedAt` | Changes when the post is edited. A post counts as edited when `updatedAt` is later than `createdAt` |
+
+**GET /api/posts**: no login needed. Returns `200`:
+
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "_id": "66a1b2c3d4e5f6a7b8c9d0e1",
+      "content": "Any tips for the first trimester?",
+      "topic": "Pregnancy",
+      "author": { "_id": "66a1b2c3d4e5f6a7b8c9d0e2", "name": "Amina" },
+      "createdAt": "2026-12-01T09:30:00.000Z"
+    }
+  ]
+}
+```
+
+**POST /api/posts**: login required. Send:
+
+```json
+{ "content": "Any tips for the first trimester?", "topic": "Pregnancy" }
+```
+
+Returns `201` with `{ "success": true, "data": { the new post } }`.
+
+**PUT /api/posts/:id**: login required, author only. Send `content`, `topic` or both:
+
+```json
+{ "content": "Edited text" }
+```
+
+Returns `200` with `{ "success": true, "data": { the updated post } }`.
+
+**DELETE /api/posts/:id**: login required, author only. Returns `200`:
+
+```json
+{ "success": true, "message": "Post deleted" }
+```
+
+Deleting a post also deletes its comments.
+
+**Error responses**
+
+| Status | When | Example message |
+|---|---|---|
+| 400 | Empty content, content over 1000 characters, topic not allowed, nothing to update, malformed id | `Topic must be one of: Pregnancy, New Mothers, Parenting` |
+| 401 | No token, invalid token or expired token | `Not authorized, no token provided` |
+| 403 | Editing or deleting a post that belongs to someone else | `You can only edit your own posts` |
+| 404 | Post does not exist, or unknown route | `Post not found` |
 
 ### Comments API
 
@@ -75,17 +157,3 @@ Protected requests send the token as `Authorization: Bearer YOUR_TOKEN`.
 
 The API uses MongoDB timestamps (`createdAt` and `updatedAt`).
 
-## Progress
-
-## Progress
-
-- [x] Express backend foundation (#29)
-- [ ] MongoDB Atlas connection (#30)
-- [ ] Setup documentation (#31)
-- [ ] Post model
-- [ ] Posts endpoints
-- [x] Comment model
-- [x] Comments controller
-- [x] Comments routes
-- [x] Comment validation and error handling
-- [ ] Authentication middleware integration
