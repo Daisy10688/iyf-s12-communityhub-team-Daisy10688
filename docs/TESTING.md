@@ -65,6 +65,12 @@ Add the register, login, profile and comment endpoints here once the backend is 
 | Bug # | Date | What failed (steps to repeat) | Expected vs actual | Owner | Status | Retested |
 |---|---|---|---|---|---|---|
 | 1 | | App.jsx replaced by exercises after PR #6 and PR #8, so routes disappeared | Expected the app shell and routes. Got only the exercises | Daisy | Fix in review | No |
+Finding	Owner	Status
+deletePost import missing in postRoutes.js	Shanizz (fix PR open from you)	In review
+POST /api/posts returns 400 for { content }	Shanizz or Faith, once confirmed	Open
+Response shape { success, data } vs the feed expecting a bare array	Faith with Shanizz	Check once GET works
+
+
 
 Status values: Open, Fixed, Won't fix. After the owner fixes a bug, retest it and set Retested to Yes with the date.
 
