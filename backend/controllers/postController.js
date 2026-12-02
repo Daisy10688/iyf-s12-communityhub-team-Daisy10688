@@ -48,4 +48,60 @@ const createPost = async (req, res, next) => {
   }
 };
 
-module.exports = { getAllPosts, createPost };
+// PUT /api/posts/:id - edit your own post (login required)
+const updatePost = async (req, res, next) => {
+  try {
+    const { content, topic } = req.body || {};
+
+    // The user must send at least one thing to change
+    if (content === undefined && topic === undefined) {
+      return res.status(400).json({
+        success: false,
+        message: "Provide content or topic to update",
+      });
+    }
+
+    // Anything sent must be text
+    if (
+      (content !== undefined && typeof content !== "string") ||
+      (topic !== undefined && typeof topic !== "string")
+    ) {
+      return res.status(400).json({
+        success: false,
+        message: "Content and topic must be provided as text",
+      });
+    }
+
+    const post = await Post.findById(req.params.id);
+
+    if (!post) {
+      return res.status(404).json({ success: false, message: "Post not found" });
+    }
+
+    // Only the author may edit their own post
+    if (post.author.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: "You can only edit your own posts",
+      });
+    }
+
+    if (content !== undefined) post.content = content;
+    if (topic !== undefined) post.topic = topic;
+
+    await post.save(); // runs the model's rules again (required, length, topic list)
+    await post.populate("author", "name");
+
+    res.status(200).json({ success: true, data: post });
+  } catch (error) {
+    if (error.name === "ValidationError") {
+      const message = Object.values(error.errors)
+        .map((problem) => problem.message)
+        .join(", ");
+      return res.status(400).json({ success: false, message });
+    }
+    next(error); // a malformed id becomes "Invalid ID format" through app.js
+  }
+};
+
+module.exports = { getAllPosts, createPost, updatePost };
