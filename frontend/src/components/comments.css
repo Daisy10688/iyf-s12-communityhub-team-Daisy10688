@@ -74,3 +74,59 @@
   .comments__item { padding: 12px 16px; }
   .comment-form__button { width: auto; min-width: 120px; }
 }
+
+
+/* Expanded comment section */
+
+.comments {
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 0;
+}
+
+.comments__status {
+  font-size: 0.85rem;
+  color: #927d89;
+}
+
+.comments__item {
+  border: 1px solid #f3e2e9;
+  border-radius: 10px;
+}
+
+.comment-form__label {
+  color: #5b2a4e;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.comment-form__input {
+  border: 1px solid #ead5df;
+  background: #fffafd;
+  border-radius: 10px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.comment-form__input:focus {
+  outline: none;
+  border-color: #d63370;
+  box-shadow: 0 0 0 3px rgba(214, 51, 112, 0.08);
+}
+
+.comment-form__button {
+  width: auto;
+  min-width: 120px;
+  border-radius: 999px;
+  background: #d63370;
+  font-weight: 600;
+}
+
+.comment-form__button:hover {
+  background: #b8285a;
+}
+
+@media (max-width: 480px) {
+  .comment-form__button {
+    width: 100%;
+  }
+}
