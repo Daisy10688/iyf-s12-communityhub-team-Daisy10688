@@ -2,13 +2,22 @@
 const express = require("express");
 const cors = require("cors");
 
+const commentRoutes = require("./routes/commentRoutes");
 const authRoutes = require("./routes/authRoutes");
+const postRoutes = require("./routes/postRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 
-// Middleware
-app.use(cors({ origin: process.env.CLIENT_URL }));
+// CORS: Support multiple comma-separated frontend addresses
+const allowedOrigins = (process.env.CLIENT_URL || "")
+  .split(",")
+  .map((address) => address.trim())
+  .filter(Boolean);
+
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
+
 
 // Health check
 app.get("/api/health", (req, res) => {
@@ -21,7 +30,14 @@ app.get("/api/health", (req, res) => {
 // Authentication routes
 app.use("/api/auth", authRoutes);
 
-// Posts routes will be added here later.
+// Posts API routes
+app.use("/api/posts", postRoutes);
+
+// Comments API routes
+app.use("/api", commentRoutes);
+
+// Profile API routes
+app.use("/api/profile", profileRoutes);
 
 // If no route matched
 app.use((req, res) => {
@@ -31,11 +47,36 @@ app.use((req, res) => {
   });
 });
 
-// Error handling middleware
+// Error handler
 app.use((error, req, res, next) => {
   console.error(error);
 
-  res.status(500).json({
+  if (error.name === "ValidationError") {
+    return res.status(400).json({
+      success: false,
+      message: error.message,
+    });
+  }
+
+  if (error.name === "CastError") {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid ID format",
+    });
+  }
+
+  if (
+    error instanceof SyntaxError &&
+    error.status === 400 &&
+    "body" in error
+  ) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid JSON request body",
+    });
+  }
+
+  return res.status(500).json({
     success: false,
     message: "Server error",
   });
