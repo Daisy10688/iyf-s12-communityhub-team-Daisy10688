@@ -1,4 +1,5 @@
 const Post = require("../models/Post");
+const Comment = require("../models/Comment");
 
 // GET /api/posts - list all posts, newest first
 const getAllPosts = async (req, res, next) => {
@@ -104,4 +105,31 @@ const updatePost = async (req, res, next) => {
   }
 };
 
-module.exports = { getAllPosts, createPost, updatePost };
+// DELETE /api/posts/:id - delete your own post (login required)
+const deletePost = async (req, res, next) => {
+  try {
+    const post = await Post.findById(req.params.id);
+
+    if (!post) {
+      return res.status(404).json({ success: false, message: "Post not found" });
+    }
+
+    // Only the author may delete their own post
+    if (post.author.toString() !== req.user._id.toString()) {
+      return res.status(403).json({
+        success: false,
+        message: "You can only delete your own posts",
+      });
+    }
+
+    await post.deleteOne();
+
+    // Remove the comments that belonged to this post so none are left orphaned
+    await Comment.deleteMany({ post: post._id });
+
+    res.status(200).json({ success: true, message: "Post deleted" });
+  } catch (error) {
+    next(error); // a malformed id becomes "Invalid ID format" through app.js
+  }
+};
+module.exports = { getAllPosts, createPost, updatePost, deletePost };
