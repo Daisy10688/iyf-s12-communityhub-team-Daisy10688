@@ -94,3 +94,12 @@ Date: (add date). Tester: Denis. Environment: local. The API was a throwaway moc
 | Add a comment | Pass (mock data) | Not saved to an API yet |
 
 Still blocked: real auth endpoints, posts API, comments API, saving data, deployment.
+| Log out | Pass | |
+| Create a post | Pass (mock data) | Not saved to an API yet |
+| Add a comment | Pass (mock data) | Not saved to an API yet |
+| Refresh while logged in | Not tested | |
+| Profile page | Not tested | |
+| Open /feed while logged out | Not tested | |
+| Open /hello | Not tested | |
+
+Still blocked: real auth endpoints, posts API, comments API, deployment.
