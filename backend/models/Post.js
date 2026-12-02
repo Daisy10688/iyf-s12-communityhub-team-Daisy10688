@@ -24,7 +24,7 @@ const postSchema = new mongoose.Schema(
       required: [true, "Post author is required"],
     },
   },
-  { timestamps: { createdAt: true, updatedAt: false } }
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("Post", postSchema);
