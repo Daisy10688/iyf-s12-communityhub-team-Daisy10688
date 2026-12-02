@@ -1,3 +1,4 @@
+import GroupTabs from "./GroupTabs";
 import { useAuth } from "../../context/AuthContext";
 import { useState, useEffect } from "react";
 import { getPosts, createPost, updatePost, deletePost } from "./postsApi";
@@ -6,6 +7,7 @@ import CreatePost from "./CreatePost";
 
 export default function FeedPage() {
   const { user } = useAuth();
+  const [group, setGroup] = useState("General");
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -37,14 +39,16 @@ export default function FeedPage() {
     setPosts(posts.map((p) => (p.id === id ? { ...p, content } : p)));
   };
 
+  const visiblePosts = group === "General" ? posts : posts.filter((p) => p.topic === group);
   return (
     <div style={{ maxWidth: 600, margin: "0 auto", padding: 16 }}>
       <h2>Community Feed</h2>
+      <GroupTabs active={group} onChange={setGroup} />
       <CreatePost onPost={addPost} />
       {error && <p style={{ color: "red" }}>{error}</p>}
       {loading && <p>Loading posts...</p>}
       {!loading && posts.length === 0 && <p>No posts yet, be the first!</p>}
-      {posts.map((post) => (
+      {visiblePosts.map((post) => (
         <PostCard key={post.id} post={post} currentUser={user?.name || "You"} onDelete={handleDelete} onEdit={handleEdit} />
       ))}
     </div>
