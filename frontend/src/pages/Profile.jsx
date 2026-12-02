@@ -1,10 +1,10 @@
-import { useState, useEffect, useContext } from 'react';
-import { AuthContext } from '../context/AuthContext';
+import { useState, useEffect } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { getProfile, updateProfile } from '../services/profileService';
 import ProfileForm from '../components/ProfileForm';
 
 export default function Profile() {
-  const { token } = useContext(AuthContext); // match Daisy's context shape
+  const { token } = useAuth();
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
