@@ -3,6 +3,7 @@ const {
   getAllPosts,
   createPost,
   updatePost,
+  deletePost,
 } = require("../controllers/postController");
 const { protect } = require("../middleware/AuthMiddleware");
 
