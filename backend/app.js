@@ -18,6 +18,7 @@ const allowedOrigins = (process.env.CLIENT_URL || "")
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
+
 // Health check
 app.get("/api/health", (req, res) => {
   res.json({
@@ -36,6 +37,9 @@ app.use("/api/users", profileRoutes);
 
 // Comments API routes
 app.use("/api", commentRoutes);
+
+// Profile API routes
+app.use("/api/profile", profileRoutes);
 
 // If no route matched
 app.use((req, res) => {

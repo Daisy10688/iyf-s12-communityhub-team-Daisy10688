@@ -1,14 +1,13 @@
 import { useEffect, useState } from "react";
-import { NavLink, Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 
 export default function Navbar() {
-  const { user, logout } = useAuth(); // from Daisy's AuthContext
+  const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Close the mobile menu whenever the route changes
   useEffect(() => setOpen(false), [location.pathname]);
 
   const handleLogout = () => {
@@ -29,12 +28,13 @@ export default function Navbar() {
           className="shell-toggle"
           aria-expanded={open}
           aria-controls="shell-menu"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setOpen((isOpen) => !isOpen)}
         >
           {open ? "Close" : "Menu"}
         </button>
 
         <ul id="shell-menu" className={"shell-menu" + (open ? " shell-menu--open" : "")}>
+          <li><NavLink to="/" end className={linkClass}>Home</NavLink></li>
           {user ? (
             <>
               <li><NavLink to="/feed" className={linkClass}>Community</NavLink></li>
