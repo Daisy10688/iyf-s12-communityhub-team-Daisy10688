@@ -1,0 +1,42 @@
+.home-page { --home-plum: #5b2a4e; --home-plum-dark: #3f1b36; --home-rose: #f8e7ec; --home-ink: #322934; color: var(--home-ink); }
+.home-page h1, .home-page h2, .home-page h3, .home-page p { margin-top: 0; }
+.home-page h1, .home-page h2, .home-page h3 { color: var(--home-plum-dark); line-height: 1.12; }
+.home-page h1 { max-width: 13ch; margin-bottom: 1.25rem; font-size: clamp(2.5rem, 5.2vw, 4.25rem); letter-spacing: -0.045em; }
+.home-page h2 { margin-bottom: 1rem; font-size: clamp(1.8rem, 3.2vw, 2.6rem); letter-spacing: -0.03em; }
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(18rem, 0.9fr); align-items: center; gap: clamp(2rem, 6vw, 5rem); padding: clamp(2rem, 6vw, 5rem) 0 4rem; }
+.home-hero-copy { position: relative; z-index: 1; }
+.home-eyebrow { margin-bottom: 0.8rem; color: var(--home-plum); font-size: 0.78rem; font-weight: 800; letter-spacing: 0.13em; text-transform: uppercase; }
+.home-intro { max-width: 39rem; margin-bottom: 1.75rem; color: #594f59; font-size: 1.1rem; line-height: 1.75; }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.home-button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.75rem 1.15rem; border: 1px solid transparent; border-radius: 0.7rem; font: inherit; font-weight: 700; text-decoration: none; transition: transform 160ms ease, background 160ms ease; }
+.home-button:hover { transform: translateY(-2px); }
+.home-button:focus-visible { outline: 3px solid #bd789f; outline-offset: 3px; }
+.home-button--primary { color: #fff; background: var(--home-plum); }
+.home-button--primary:hover { background: var(--home-plum-dark); }
+.home-button--quiet { color: var(--home-plum); }
+.home-note { margin: 1rem 0 0; color: #716671; font-size: 0.9rem; }
+.home-hero-art { position: relative; display: grid; min-height: 21rem; place-items: center; isolation: isolate; }
+.home-hero-art::before { position: absolute; z-index: -2; width: min(100%, 25rem); aspect-ratio: 1; border-radius: 50%; background: #f5dfe7; content: ""; }
+.home-hero-art img { width: min(84%, 23rem); border: 0.75rem solid #fffafc; border-radius: 48% 48% 1.5rem 1.5rem; box-shadow: 0 1.5rem 4rem #5b2a4e20; }
+.home-art-orbit { position: absolute; z-index: -1; border: 1px solid #d9a9bc; border-radius: 50%; }
+.home-art-orbit--one { width: 110%; aspect-ratio: 1; }
+.home-art-orbit--two { width: 124%; aspect-ratio: 1; opacity: 0.55; }
+.home-art-caption { position: absolute; right: 0; bottom: 1rem; margin: 0; padding: 0.7rem 1rem; border-radius: 0.7rem; color: var(--home-plum); background: #fff; box-shadow: 0 0.5rem 1.5rem #5b2a4e16; font-size: 0.9rem; font-weight: 700; }
+.home-about { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 7vw, 6rem); align-items: start; padding: 3rem clamp(1.25rem, 5vw, 4rem); border: 1px solid #efd8e1; border-radius: 1.25rem; background: #fffafc; }
+.home-about p:last-child { margin: 0; color: #594f59; font-size: 1.05rem; line-height: 1.8; }
+.home-benefits { padding: 5rem 0; }
+.home-section-heading { max-width: 40rem; margin: 0 auto 2rem; text-align: center; }
+.home-section-heading > p:last-child { margin-bottom: 0; color: #716671; }
+.home-benefit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.home-benefit-card { min-height: 13rem; padding: 1.5rem; border: 1px solid #efd8e1; border-radius: 1rem; background: #fff; }
+.home-benefit-number { display: inline-grid; width: 2.25rem; height: 2.25rem; margin-bottom: 1.2rem; place-items: center; border-radius: 50%; color: var(--home-plum); background: var(--home-rose); font-size: 0.78rem; font-weight: 800; }
+.home-benefit-card h3 { margin-bottom: 0.6rem; font-size: 1.2rem; }
+.home-benefit-card p { margin: 0; color: #655b65; line-height: 1.7; }
+.home-invite { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: clamp(1.5rem, 5vw, 3rem); border-radius: 1.25rem; color: #fff; background: var(--home-plum); }
+.home-invite h2 { color: #fff; }
+.home-invite p:not(.home-eyebrow) { max-width: 38rem; margin-bottom: 0; color: #f6eaf0; line-height: 1.7; }
+.home-invite .home-eyebrow { color: #f1c5d7; }
+.home-button--light { flex: 0 0 auto; color: var(--home-plum-dark); background: #fff; }
+.home-button--light:hover { background: #f9edf2; }
+@media (max-width: 760px) { .home-hero { grid-template-columns: 1fr; padding-top: 2.5rem; } .home-hero-art { min-height: 17rem; } .home-hero-art img { width: min(70%, 19rem); } .home-about { grid-template-columns: 1fr; gap: 0.5rem; } .home-benefit-grid { grid-template-columns: 1fr; } .home-benefit-card { min-height: auto; } .home-invite { align-items: flex-start; flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .home-button { transition: none; } .home-button:hover { transform: none; } }
