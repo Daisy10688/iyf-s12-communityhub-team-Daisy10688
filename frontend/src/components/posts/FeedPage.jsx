@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { getPosts, createPost, updatePost, deletePost } from "./postsApi";
 import PostCard from "./PostCard";
 import CreatePost from "./CreatePost";
+import CommunityLayout from "./CommunityLayout";
 
 export default function FeedPage() {
   const { user } = useAuth();
@@ -38,15 +39,31 @@ export default function FeedPage() {
   };
 
   return (
-    <div style={{ maxWidth: 600, margin: "0 auto", padding: 16 }}>
+  <CommunityLayout>
+    <div className="community-feed-content">
       <h2>Community Feed</h2>
+
       <CreatePost onPost={addPost} />
+
       {error && <p style={{ color: "red" }}>{error}</p>}
+
       {loading && <p>Loading posts...</p>}
-      {!loading && posts.length === 0 && <p>No posts yet, be the first!</p>}
+
+      {!loading && posts.length === 0 && (
+        <p>No posts yet, be the first!</p>
+      )}
+
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} currentUser={user?.name || "You"} onDelete={handleDelete} onEdit={handleEdit} />
+        <PostCard
+          key={post.id}
+          post={post}
+          currentUser={user?.name || "You"}
+          onDelete={handleDelete}
+          onEdit={handleEdit}
+        />
       ))}
     </div>
-  );
+  </CommunityLayout>
+);
+
 }
