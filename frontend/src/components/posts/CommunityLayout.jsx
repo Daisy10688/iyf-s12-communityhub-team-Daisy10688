@@ -14,21 +14,44 @@ const categories = [
 export default function CommunityLayout({ children }) {
   return (
     <div className="community-page">
-      <div className="community-heading">
-        <div>
-          <p className="community-eyebrow">MAMACARE COMMUNITY</p>
+      {/* Community welcome banner */}
+      <section className="community-hero">
+        <div className="community-hero__content">
+          <p className="community-hero__eyebrow">
+            <span></span>
+            MAMACARE COMMUNITY
+            <span></span>
+          </p>
+
           <h1>A space to grow together 💗</h1>
-          <p>
+
+          <p className="community-hero__description">
             Connect, share experiences, and support other mothers
             through every stage of motherhood.
           </p>
-        </div>
-      </div>
 
+          <div className="community-hero__welcome">
+            Every mother has a story. You belong here.
+          </div>
+        </div>
+
+        <div
+          className="community-hero__art"
+          aria-hidden="true"
+        >
+          <div className="community-hero__circle"></div>
+          <div className="community-hero__heart">♡</div>
+          <div className="community-hero__mother">🤱🏽</div>
+          <div className="community-hero__sparkle">✦</div>
+        </div>
+      </section>
+
+      {/* Main three-column community layout */}
       <div className="community-layout">
         <aside className="community-sidebar community-left">
           <section className="community-panel">
             <h2>Explore topics</h2>
+
             <nav className="community-categories">
               {categories.map((category) => (
                 <button key={category} type="button">
