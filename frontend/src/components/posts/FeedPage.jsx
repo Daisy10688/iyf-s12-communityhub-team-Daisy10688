@@ -41,7 +41,7 @@ export default function FeedPage() {
 
   const visiblePosts = group === "General" ? posts : posts.filter((p) => p.topic === group);
   return (
-    <div style={{ maxWidth: 600, margin: "0 auto", padding: 16 }}>
+    <div style={{ padding: 16 }}>
       <h2>Community Feed</h2>
       <GroupTabs active={group} onChange={setGroup} />
       <CreatePost onPost={addPost} />

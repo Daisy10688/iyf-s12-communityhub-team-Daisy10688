@@ -1,4 +1,6 @@
-const GROUPS = ["General", "Pregnancy", "New Mothers", "Parenting"];
+import { TOPICS } from "./topics";
+
+const GROUPS = ["General", ...TOPICS];
 
 export default function GroupTabs({ active, onChange }) {
   return (
