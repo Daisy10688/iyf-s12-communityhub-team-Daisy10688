@@ -1,17 +1,9 @@
 
 import "./community.css";
+import { TOPICS } from "./topics";
 
-const categories = [
-  "Pregnancy",
-  "New Mothers",
-  "Breastfeeding",
-  "Baby Care",
-  "Mental Wellness",
-  "Parenting",
-  "Experienced Mothers",
-];
 
-export default function CommunityLayout({ children }) {
+export default function CommunityLayout({ children, activeTopic, onTopicSelect }) {
   return (
     <div className="community-page">
       {/* Community welcome banner */}
@@ -53,8 +45,8 @@ export default function CommunityLayout({ children }) {
             <h2>Explore topics</h2>
 
             <nav className="community-categories">
-              {categories.map((category) => (
-                <button key={category} type="button">
+              {TOPICS.map((category) => (
+                <button key={category} type="button" onClick={() => onTopicSelect?.(category)} className={activeTopic === category ? "is-active" : ""}>
                   {category}
                 </button>
               ))}
