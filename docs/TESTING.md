@@ -75,6 +75,10 @@ Finding	Owner	Status
 deletePost import missing in postRoutes.js	Shanizz (fix PR open from you)	In review
 POST /api/posts returns 400 for { content }	Shanizz or Faith, once confirmed	Open
 Response shape { success, data } vs the feed expecting a bare array	Faith with Shanizz	Check once GET works
+Finding	Owner	Status
+commentsApi.js stores comments in memory and makes no API calls, so comments vanish on refresh	Caroline	Open
+
+
 
 
 
