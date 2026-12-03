@@ -14,7 +14,7 @@ import CommunityLayout from "./CommunityLayout";
 
 export default function FeedPage() {
   const { user } = useAuth();
-  const userId = user?.id || user?._id;
+  const userId = user?._id || user?.id;
   const [group, setGroup] = useState("General");
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
