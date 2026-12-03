@@ -7,12 +7,11 @@ const {
   updateComment,
   deleteComment,
 } = require("../controllers/commentController");
-
-// Authentication middleware will be connected here.
+const { protect } = require("../middleware/AuthMiddleware");
 
 router.get("/posts/:postId/comments", getComments);
-router.post("/posts/:postId/comments", createComment);
-router.patch("/comments/:commentId", updateComment);
-router.delete("/comments/:commentId", deleteComment);
+router.post("/posts/:postId/comments", protect, createComment);
+router.patch("/comments/:commentId", protect, updateComment);
+router.delete("/comments/:commentId", protect, deleteComment);
 
 module.exports = router;
