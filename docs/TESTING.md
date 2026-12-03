@@ -125,4 +125,31 @@ Date: 2026-12-02. Tester: Denis. Environment: local (frontend http://localhost:5
 
 Smoke test (node smoke-test.js): 5 passed, 3 failed. All 3 failures are the posts endpoints (404).
 
-Still blocked: posts API, comments with auth, profile API, deployment.
+Still blocked: real auth endpoints, posts API, comments API, deployment.
+
+## 9. Test run 2: real backend, smoke test
+
+Date: (add date). Tester: Denis. Environment: local backend on a personal Atlas cluster, not the team database. Command: node scripts/smoke-test.js
+
+| Check | Result |
+|---|---|
+| GET /api/health returns 200 | Pass |
+| GET /api/posts returns a list | Pass |
+| POST /api/posts without a token is rejected (401) | Pass |
+| Register returns user and token (201) | Pass |
+| Register with the same email is rejected (409) | Pass |
+| Login with a wrong password is rejected (401) | Pass |
+| Login returns user and token (200) | Pass |
+| POST /api/posts with a token and topic returns 201 | Pass |
+
+Result: 8 passed, 0 failed.
+
+### Bugs found
+| Finding | Owner | Status |
+|---|---|---|
+| postRoutes.js did not import deletePost | Shanizz (fix PR from Denis) | In review |
+| Feed sends no topic, but the API requires one (Pregnancy, New Mothers, Parenting) | Faith | Open |
+| Feed sends no Authorization token when creating a post | Faith | Open |
+| Feed expects a bare array and id, but the API returns { success, data } with _id | Faith, Shanizz | To check |
+| Comments in the UI are in-memory only, with no calls to the comments API | Caroline | Open |
+| Atlas Network Access must allow the deployment server | Shanizz | Open before deployment |
