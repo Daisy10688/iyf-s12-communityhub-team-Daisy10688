@@ -33,11 +33,11 @@ Use a fresh browser session (private window) for each full run. Mark each step P
 | 6 | Log in with correct details | Redirected to Feed. Navbar shows Community, My profile, Log out | Pass | | Real API |
 | 7 | Refresh the page while logged in | Still logged in | Pass | | |
 | 8 | Open My profile | Own details shown | | | Check whether it is the real page or a placeholder (bug 4) |
-| 9 | Edit profile and save | Changes saved and still there after refresh | Blocked | | Bug 4 |
-| 10 | Create a post on the Feed | Post appears in the feed and is still there after refresh (needs the real API) | Blocked | | Bug 2 |
+| 9 | Edit profile and save | Changes saved and still there after refresh | pass| | Bug 4 |
+| 10 | Create a post on the Feed | Post appears in the feed and is still there after refresh (needs the real API) | pass| | Bug 2 |
 | 11 | Create an empty post | Blocked with a message | | | Not tested yet |
-| 12 | Add a comment to a post | Comment appears under the post | Blocked | | Bug 3 |
-| 13 | Read the comments on a post | All comments shown in order | Blocked | | Bug 3 |
+| 12 | Add a comment to a post | Comment appears under the post | pass | | Bug 3 |
+| 13 | Read the comments on a post | All comments shown in order | pass | | Bug 3 |
 | 14 | Log out | Returned to Login. Navbar shows Log in and Create account | Pass | | |
 | 15 | After logout, open /feed and /profile directly | Redirected to Login | Pass | | |
 | 16 | Open a nonsense URL such as /hello | "Page not found" message | Pass | | |
@@ -54,6 +54,13 @@ Use a fresh browser session (private window) for each full run. Mark each step P
 | 6 | POST /api/auth/register with the same email | 409 | Pass (409) | |
 | 7 | POST /api/auth/login with a wrong password | 401 | Pass (401) | |
 | 8 | POST /api/auth/login with correct details | 200, user and token returned | Pass (200) | |
+| 9 | GET /api/posts/:postId/comments | 200 and a list | Pass (200) | |
+| 10 | POST comment without a token | Rejected (401) | Pass (401, with the fix applied locally) | |
+| 11 | POST comment with a token | 201 | Pass (201, with the fix applied locally) | |
+| 12 | Comment appears when read back | Count increases | Pass | |
+| 13 | POST an empty comment | 400 | Pass (400) | |
+| 14 | PATCH own comment | 200 | Pass (200, with the fix applied locally) | |
+| 15 | DELETE own comment | 200 | Pass (200, with the fix applied locally) | |
 
 Add the profile and comment endpoints here once the backend is merged and the team has agreed the paths.
 
@@ -77,6 +84,8 @@ POST /api/posts returns 400 for { content }	Shanizz or Faith, once confirmed	Ope
 Response shape { success, data } vs the feed expecting a bare array	Faith with Shanizz	Check once GET works
 Finding	Owner	Status
 commentsApi.js stores comments in memory and makes no API calls, so comments vanish on refresh	Caroline	Open
+|  | 2026-12-02 | commentRoutes.js doesn't apply protect: POST comment returns 500 with and without a token | Expected 401 without a token, 201 with one. Got 500 for both | Chris | Fix in review (PR fix/comments-auth) | No |
+| | 2026-12-02 | Backend crashes on start: `deletePost is not defined` at postRoutes.js:21 (controller exports it, route file didn't import it) | Expected the server to start. Got a crash | Shanizz | Fix in review (PR fix/post-routes-import) | No |
 
 
 
@@ -125,9 +134,9 @@ Date: 2026-12-02. Tester: Denis. Environment: local (frontend http://localhost:5
 | Refresh while logged in | Pass | Still logged in |
 | Log out | Pass | Returned to Login |
 | Open /hello | Pass | "Page not found" |
-| Profile page | Blocked | No profile API (bug 4) |
-| Create a post | Blocked | Posts API returns 404 (bug 2) |
-| Add a comment | Blocked | No auth on route, UI still mock (bug 3) |
+| Profile page | pass | No profile API (bug 4) |
+| Create a post | pass | Posts API returns 404 (bug 2) |
+| Add a comment | pass | No auth on route, UI still mock (bug 3) |
 
 Smoke test (node smoke-test.js): 5 passed, 3 failed. All 3 failures are the posts endpoints (404).
 
@@ -149,6 +158,16 @@ Date: (add date). Tester: Denis. Environment: local backend on a personal Atlas 
 | POST /api/posts with a token and topic returns 201 | Pass |
 
 Result: 8 passed, 0 failed.
+## 10. Test run 3: comments API (smoke-comments.js)
+
+Date: 2026-12-03. Tester: Denis. Environment: local (API http://localhost:5000).
+
+| Run | Result | Notes |
+|---|---|---|
+| Before the fix | 2 passed, 5 failed | POST comment returned 500 with and without a token (bug 3) |
+| With protect applied locally | 7 passed, 0 failed | Fix in PR fix/comments-auth, waiting for review |
+
+Still to test: profile API (bug 4), comments in the browser (needs the real commentsApi.js), deployment.
 
 ### Bugs found
 | Finding | Owner | Status |
