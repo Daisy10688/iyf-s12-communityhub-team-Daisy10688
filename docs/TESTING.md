@@ -71,10 +71,12 @@ Add the profile and comment endpoints here once the backend is merged and the te
 | Bug # | Date | What failed (steps to repeat) | Expected vs actual | Owner | Status | Retested |
 |---|---|---|---|---|---|---|
 | 1 | | App.jsx replaced by exercises after PR #6 and PR #8, so routes disappeared | Expected the app shell and routes. Got only the exercises | Daisy | Fix in review | No |
-| 2 | 2026-12-02 | GET/POST /api/posts return 404 (routes not mounted in app.js) | Expected 200, 401 and 201. Got 404 | Shanizz | Open | No |
-| 3 | 2026-12-02 | POST /api/posts/:postId/comments fails (protect middleware not applied, req.user undefined). Comments UI still uses an in-memory mock | Expected 201 with a token, 401 without. Got 500 | Chris / Caroline | Open | No |
-| 4 | 2026-12-02 | No GET/PATCH /api/users/me and no motherhoodStatus field on User. Profile page is a placeholder | Expected own profile shown and editable | Syanda | Open | No |
-| 5 | 2026-12-02 | Auth response uses _id, spec says id. Auth returns { success, user, token } but comments return { success, data } | Agree one response shape | Daisy | Open | No |
+Finding	Owner	Status
+deletePost import missing in postRoutes.js	Shanizz (fix PR open from you)	In review
+POST /api/posts returns 400 for { content }	Shanizz or Faith, once confirmed	Open
+Response shape { success, data } vs the feed expecting a bare array	Faith with Shanizz	Check once GET works
+
+
 
 Status values: Open, Fixed, Won't fix. After the owner fixes a bug, retest it and set Retested to Yes with the date.
 
