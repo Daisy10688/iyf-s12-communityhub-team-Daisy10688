@@ -89,7 +89,7 @@ export default function FeedPage() {
 
   const visiblePosts = group === "General" ? posts : posts.filter((p) => p.topic === group);
   return (
-    <div style={{ padding: 16 }}>
+    <CommunityLayout activeTopic={group} onTopicSelect={setGroup}>
       <h2>Community Feed</h2>
       <GroupTabs active={group} onChange={setGroup} />
       <CreatePost onPost={addPost} />
@@ -99,6 +99,6 @@ export default function FeedPage() {
       {visiblePosts.map((post) => (
         <PostCard key={post.id} post={post} currentUser={user?.name || "You"} onDelete={handleDelete} onEdit={handleEdit} />
       ))}
-    </div>
+    </CommunityLayout>
   );
 }
