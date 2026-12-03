@@ -132,4 +132,48 @@ const deletePost = async (req, res, next) => {
     next(error); // a malformed id becomes "Invalid ID format" through app.js
   }
 };
-module.exports = { getAllPosts, createPost, updatePost, deletePost };
+
+// POST /api/posts/:id/like - like a post
+const likePost = async (req, res, next) => {
+  try {
+    const post = await Post.findByIdAndUpdate(
+      req.params.id,
+      { $addToSet: { likes: req.user._id } },
+      { new: true }
+    );
+
+    if (!post) {
+      return res.status(404).json({
+        success: false,
+        message: "Post not found",
+      });
+    }
+
+    res.status(200).json({ success: true, data: post });
+  } catch (error) {
+    next(error);
+  }
+};
+
+// DELETE /api/posts/:id/like - unlike a post
+const unlikePost = async (req, res, next) => {
+  try {
+    const post = await Post.findByIdAndUpdate(
+      req.params.id,
+      { $pull: { likes: req.user._id } },
+      { new: true }
+    );
+
+    if (!post) {
+      return res.status(404).json({
+        success: false,
+        message: "Post not found",
+      });
+    }
+
+    res.status(200).json({ success: true, data: post });
+  } catch (error) {
+    next(error);
+  }
+};
+module.exports = { getAllPosts, createPost, updatePost, deletePost, likePost, unlikePost };
