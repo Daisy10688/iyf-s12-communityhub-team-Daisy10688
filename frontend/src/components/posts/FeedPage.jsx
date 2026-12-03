@@ -1,4 +1,4 @@
-
+import GroupTabs from "./GroupTabs";
 import { useAuth } from "../../context/AuthContext";
 import { useState, useEffect } from "react";
 import {
@@ -14,8 +14,7 @@ import CommunityLayout from "./CommunityLayout";
 
 export default function FeedPage() {
   const { user } = useAuth();
-  const userId = user?._id || user?.id;
-
+  const [group, setGroup] = useState("General");
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -87,32 +86,18 @@ export default function FeedPage() {
     }
   };
 
+  const visiblePosts = group === "General" ? posts : posts.filter((p) => p.topic === group);
   return (
-    <CommunityLayout>
-      <div className="community-feed-content">
-        <h2>Community Feed</h2>
-
-        <CreatePost onPost={addPost} />
-
-        {error && <p role="alert" style={{ color: "red" }}>{error}</p>}
-
-        {loading && <p>Loading posts...</p>}
-
-        {!loading && posts.length === 0 && (
-          <p>No posts yet, be the first!</p>
-        )}
-
-        {posts.map((post) => (
-          <PostCard
-            key={post.id}
-            post={post}
-            currentUser={user?.name || "You"}
-            onDelete={handleDelete}
-            onEdit={handleEdit}
-            onToggleLike={handleToggleLike}
-          />
-        ))}
-      </div>
-    </CommunityLayout>
+    <div style={{ padding: 16 }}>
+      <h2>Community Feed</h2>
+      <GroupTabs active={group} onChange={setGroup} />
+      <CreatePost onPost={addPost} />
+      {error && <p style={{ color: "red" }}>{error}</p>}
+      {loading && <p>Loading posts...</p>}
+      {!loading && posts.length === 0 && <p>No posts yet, be the first!</p>}
+      {visiblePosts.map((post) => (
+        <PostCard key={post.id} post={post} currentUser={user?.name || "You"} onDelete={handleDelete} onEdit={handleEdit} />
+      ))}
+    </div>
   );
 }
