@@ -5,6 +5,7 @@ const cors = require("cors");
 const commentRoutes = require("./routes/commentRoutes");
 const authRoutes = require("./routes/authRoutes");
 const postRoutes = require("./routes/postRoutes");
+const profileRoutes = require("./routes/profileRoutes");
 
 const app = express();
 
@@ -16,6 +17,7 @@ const allowedOrigins = (process.env.CLIENT_URL || "")
 
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
+
 
 // Health check
 app.get("/api/health", (req, res) => {
@@ -30,9 +32,14 @@ app.use("/api/auth", authRoutes);
 
 // Posts API routes
 app.use("/api/posts", postRoutes);
+// Profile routes
+app.use("/api/users", profileRoutes);
 
 // Comments API routes
 app.use("/api", commentRoutes);
+
+// Profile API routes
+app.use("/api/profile", profileRoutes);
 
 // If no route matched
 app.use((req, res) => {

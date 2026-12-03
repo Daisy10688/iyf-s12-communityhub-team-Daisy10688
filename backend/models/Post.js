@@ -23,8 +23,14 @@ const postSchema = new mongoose.Schema(
       ref: "User",
       required: [true, "Post author is required"],
     },
+    likes: [
+      {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+      },
+    ],
   },
-  { timestamps: { createdAt: true, updatedAt: false } }
+  { timestamps: true }
 );
 
 module.exports = mongoose.model("Post", postSchema);
