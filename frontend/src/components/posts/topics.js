@@ -1,8 +1,1 @@
-export const TOPICS = [
-  "Pregnancy",
-  "Newborn Care",
-  "Breastfeeding",
-  "Mental Health",
-  "Nutrition",
-  "Other",
-];
+export const TOPICS = ["Pregnancy", "New Mothers", "Parenting"];
