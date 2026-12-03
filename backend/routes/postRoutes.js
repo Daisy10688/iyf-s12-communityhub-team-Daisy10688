@@ -4,8 +4,6 @@ const {
   createPost,
   updatePost,
   deletePost,
-  likePost,
-  unlikePost,
 } = require("../controllers/postController");
 
 const { protect } = require("../middleware/AuthMiddleware");
