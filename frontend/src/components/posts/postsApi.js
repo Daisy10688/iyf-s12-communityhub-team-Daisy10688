@@ -1,8 +1,8 @@
 
 import { mockPosts } from "./mockPosts";
 
-// Mock data is used unless VITE_USE_MOCK=false
-const USE_MOCK = import.meta.env.VITE_USE_MOCK !== "false";
+// Use backend posts by default; enable mock data only when explicitly requested.
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === "true";
 const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 function toPost(p, userId) {
