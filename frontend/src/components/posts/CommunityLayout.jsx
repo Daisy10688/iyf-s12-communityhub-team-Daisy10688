@@ -1,9 +1,27 @@
 
 import "./community.css";
 import { TOPICS } from "./topics";
+import { useState } from "react";
+import { YourCommunities, DiscoverCommunities } from "./CommunityCards";
 
 
 export default function CommunityLayout({ children, activeTopic, onTopicSelect }) {
+  const [joined, setJoined] = useState(() => {
+    try {
+      return JSON.parse(localStorage.getItem("mamcare_joined") || "[]");
+    } catch {
+      return [];
+    }
+  });
+  const toggleJoin = (c) => {
+    const next = joined.includes(c) ? joined.filter((x) => x !== c) : [...joined, c];
+    setJoined(next);
+    try {
+      localStorage.setItem("mamcare_joined", JSON.stringify(next));
+    } catch {
+      /* storage unavailable */
+    }
+  };
   return (
     <div className="community-page">
       {/* Community welcome banner */}
@@ -55,7 +73,7 @@ export default function CommunityLayout({ children, activeTopic, onTopicSelect }
 
           <section className="community-panel">
             <h2>Your communities</h2>
-            <p>Communities you join will appear here.</p>
+            <YourCommunities joined={joined} onView={(c) => onTopicSelect?.(c)} />
           </section>
         </aside>
 
@@ -76,7 +94,7 @@ export default function CommunityLayout({ children, activeTopic, onTopicSelect }
 
           <section className="community-panel">
             <h2>Discover communities</h2>
-            <p>Find a supportive community to join.</p>
+            <DiscoverCommunities joined={joined} onToggle={toggleJoin} onView={(c) => onTopicSelect?.(c)} />
           </section>
         </aside>
       </div>
