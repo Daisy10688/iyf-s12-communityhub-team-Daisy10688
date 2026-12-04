@@ -1,6 +1,6 @@
 const mongoose = require("mongoose");
 
-const POST_TOPICS = ["Pregnancy", "New Mothers", "Parenting"];
+const POST_TOPICS = ["Pregnancy", "New Mothers", "Breastfeeding", "Baby Care", "Mental Wellness", "Parenting", "Experienced Mothers"];
 
 const postSchema = new mongoose.Schema(
   {
