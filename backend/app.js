@@ -10,12 +10,26 @@ const profileRoutes = require("./routes/profileRoutes");
 const app = express();
 
 // CORS: Support multiple comma-separated frontend addresses
-const allowedOrigins = (process.env.CLIENT_URL || "")
-  .split(",")
-  .map((address) => address.trim())
-  .filter(Boolean);
 
-app.use(cors({ origin: allowedOrigins }));
+const allowedOrigins = [
+  "https://iyf-s12-communityhub-team-daisy1068.vercel.app",
+  "http://localhost:5173",
+];
+
+app.use(
+  cors({
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
+);
+
 app.use(express.json());
 
 
