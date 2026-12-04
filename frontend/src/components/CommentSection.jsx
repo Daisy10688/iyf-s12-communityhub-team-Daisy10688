@@ -6,7 +6,7 @@ import { getComments, createComment } from "./commentsApi";
 import "./comments.css";
 
 export default function CommentSection({ postId }) {
-  const { user, isAuthenticated } = useAuth();
+  const { token, isAuthenticated } = useAuth();
   const [comments, setComments] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -25,7 +25,7 @@ export default function CommentSection({ postId }) {
   }, [postId]);
 
   async function handleAdd(content) {
-    const newComment = await createComment(postId, content, user.name);
+    const newComment = await createComment(postId, content, token);
     setComments([...comments, newComment]);
   }
 

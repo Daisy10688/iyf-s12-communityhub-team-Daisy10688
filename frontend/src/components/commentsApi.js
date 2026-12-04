@@ -1,16 +1,36 @@
-const store = {};
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
-export async function getComments(postId) {
-  return store[postId] || [];
+function toComment(raw) {
+  return {
+    id: raw._id,
+    author: raw.author?.name || "Unknown",
+    content: raw.content,
+    createdAt: raw.createdAt,
+  };
 }
 
-export async function createComment(postId, content, author = "You") {
-  const comment = {
-    id: Date.now(),
-    author,
-    content,
-    createdAt: new Date().toISOString(),
-  };
-  store[postId] = [...(store[postId] || []), comment];
-  return comment;
+async function request(path, options = {}) {
+  const response = await fetch(`${API_URL}${path}`, {
+    ...options,
+    headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+  });
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(body.message || "Request failed");
+  }
+  return body.data;
+}
+
+export async function getComments(postId) {
+  const data = await request(`/posts/${postId}/comments`);
+  return data.map(toComment);
+}
+
+export async function createComment(postId, content, token) {
+  const data = await request(`/posts/${postId}/comments`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${token}` },
+    body: JSON.stringify({ content }),
+  });
+  return toComment(data);
 }
