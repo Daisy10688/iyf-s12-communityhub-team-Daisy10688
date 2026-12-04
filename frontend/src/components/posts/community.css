@@ -338,3 +338,9 @@
     padding: 0.9rem;
   }
 }
+
+.community-categories button.is-active {
+  background: #fde8f0;
+  color: #a61e4d;
+  font-weight: 600;
+}
