@@ -14,7 +14,8 @@ This project is developed collaboratively by a seven-member team as part of the 
 | Caroline | carlyne | Comments UI and Responsive Design |
 | Denis | dennismungai55 | Application Layout, Integration Testing and Deployment Support |
 
-## Contribution Guidelines
+## Contribution 
+Guidelines
 
 - Each member works on their assigned feature using an individual feature branch.
 - All contributions must be submitted through pull requests.
@@ -25,3 +26,8 @@ This project is developed collaboratively by a seven-member team as part of the 
 ## Project Lead
 
 Daisy (Daisy10688) is responsible for coordinating the team, managing the repository, overseeing task distribution and ensuring project milestones are met.
+
+## Week 12-Contributions
+### Caroline -wanjira
+
+Built the comments UI (CommentList, CommentForm, CommentSection with loading, error, empty and logged-out states). Connected it to the comments API. Responsive styling for the auth pages, and 375 px testing of the home, feed and profile screens. Lighthouse accessibility 100 on home /feed and /profile.
