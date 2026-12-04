@@ -1,23 +1,54 @@
-<div align="center">
 
-# 🌸 MamaCare
+![MamaCare banner](https://capsule-render.vercel.app/api?type=waving&color=0:ff9a9e,50:fad0c4,100:a18cd1&height=230&section=header&text=MamaCare&fontSize=68&fontColor=ffffff&fontAlignY=38&desc=Maternal%20and%20New%20Mothers%20Community%20Platform&descSize=18&descAlignY=60&animation=fadeIn)
 
-### Maternal and New Mothers Community Platform
 
-[![Live Site](https://img.shields.io/badge/🌐_Live_Site-Visit-ff69b4?style=for-the-badge)](https://iyf-s12-communityhub-team-daisy1068.vercel.app/)
+#  MamaCare
+
+**MamaCare is a warm, supportive online community for pregnant women and new mothers.**
+Share your journey, ask questions, swap tips and encourage each other, from the first trimester to the first birthday and beyond.
+>  🌸*Where Every Mother Finds Her Village.*
+
+<br>
+
+[![Live Site](https://img.shields.io/badge/🌐_Live_Site-Visit_MamaCare-ff69b4?style=for-the-badge)](https://iyf-s12-communityhub-team-daisy1068.vercel.app/)
 [![Live API](https://img.shields.io/badge/⚙️_Live_API-Health_Check-8a2be2?style=for-the-badge)](https://YOUR-API.onrender.com/api/health)
 
-![React](https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
-![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)
-![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB_Atlas-47A248?style=flat-square&logo=mongodb&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white)
-![Render](https://img.shields.io/badge/Render-46E3B7?style=flat-square&logo=render&logoColor=black)
+<br>
 
 </div>
 
+
+
 ---
+
+## 🛠️ Tech Stack
+
+**Frontend**
+
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![React Router](https://img.shields.io/badge/React%20Router-CA4245?style=for-the-badge&logo=reactrouter&logoColor=white)
+
+**Backend & Database**
+
+![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB%20Atlas-47A248?style=for-the-badge&logo=mongodb&logoColor=white)
+![Mongoose](https://img.shields.io/badge/Mongoose-880000?style=for-the-badge)
+![JWT](https://img.shields.io/badge/JWT-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+
+**Tools & Hosting**
+
+![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
+![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
+![VS Code](https://img.shields.io/badge/VS%20Code-007ACC?style=for-the-badge&logo=visualstudiocode&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+![Render](https://img.shields.io/badge/Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)
+---
+
 
 ## 🔗 Live Links
 
@@ -32,6 +63,7 @@
 > ⏳ The API runs on a free Render plan, so the first request after a quiet period can take up to a minute to wake up.
 
 ---
+
 
 ## 💖 Project Overview
 
